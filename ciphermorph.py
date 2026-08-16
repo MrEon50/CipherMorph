@@ -504,13 +504,14 @@ def handle_genkey_flow():
 
 def show_info():
     """Wyświetla szczegółowe informacje o systemie."""
-    print("\n" + Fore.CYAN + Style.BRIGHT + "────────────────────────────────────────────────────────────")
+    line_w = 82
+    print("\n" + Fore.CYAN + Style.BRIGHT + "─" * line_w)
     print(Fore.GREEN + Style.BRIGHT + tr('title'))
     print(Fore.WHITE + tr('subtitle'))
-    print(Fore.CYAN + Style.BRIGHT + "────────────────────────────────────────────────────────────")
+    print(Fore.CYAN + Style.BRIGHT + "─" * line_w)
     print(Fore.WHITE + tr('info_desc') + "\n")
     print(Fore.YELLOW + tr('info_features'))
-    print(Fore.CYAN + "────────────────────────────────────────────────────────────")
+    print(Fore.CYAN + "─" * line_w)
 
 def toggle_language():
     """Przełącza język interfejsu pomiędzy PL a EN."""
@@ -519,17 +520,22 @@ def toggle_language():
 
 def run_interactive_menu():
     """Główna pętla interaktywnego menu terminala."""
+    inner_w = 78
+    border_top = "╔" + "═" * (inner_w + 2) + "╗"
+    border_mid = "╠" + "═" * (inner_w + 2) + "╣"
+    border_bot = "╚" + "═" * (inner_w + 2) + "╝"
+
     while True:
-        print("\n" + Fore.CYAN + Style.BRIGHT + "╔══════════════════════════════════════════════════════════╗")
-        print(Fore.GREEN + Style.BRIGHT + f"║ {tr('title'):<56} ║")
-        print(Fore.CYAN + "╠══════════════════════════════════════════════════════════╣")
-        print(Fore.WHITE + f"║ {tr('menu_encrypt'):<56} ║")
-        print(Fore.WHITE + f"║ {tr('menu_decrypt'):<56} ║")
-        print(Fore.WHITE + f"║ {tr('menu_genkey'):<56} ║")
-        print(Fore.WHITE + f"║ {tr('menu_info'):<56} ║")
-        print(Fore.YELLOW + f"║ {tr('menu_lang'):<56} ║")
-        print(Fore.WHITE + f"║ {tr('menu_exit'):<56} ║")
-        print(Fore.CYAN + Style.BRIGHT + "╚══════════════════════════════════════════════════════════╝")
+        print("\n" + Fore.CYAN + Style.BRIGHT + border_top)
+        print(Fore.GREEN + Style.BRIGHT + f"║ {tr('title'):^{inner_w}} ║")
+        print(Fore.CYAN + border_mid)
+        print(Fore.WHITE + f"║ {tr('menu_encrypt'):<{inner_w}} ║")
+        print(Fore.WHITE + f"║ {tr('menu_decrypt'):<{inner_w}} ║")
+        print(Fore.WHITE + f"║ {tr('menu_genkey'):<{inner_w}} ║")
+        print(Fore.WHITE + f"║ {tr('menu_info'):<{inner_w}} ║")
+        print(Fore.YELLOW + f"║ {tr('menu_lang'):<{inner_w}} ║")
+        print(Fore.WHITE + f"║ {tr('menu_exit'):<{inner_w}} ║")
+        print(Fore.CYAN + Style.BRIGHT + border_bot)
         
         choice = input(Fore.GREEN + Style.BRIGHT + tr('prompt_choice')).strip()
         
